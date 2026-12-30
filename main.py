@@ -6,7 +6,7 @@ Matrix Admin Plugin - 提供 Matrix 房间管理命令
 """
 
 from astrbot.api.event import AstrMessageEvent, filter
-from astrbot.api.star import Context, Star, register
+from astrbot.api.star import Context, Star
 from astrbot.core.star.filter.command import GreedyStr
 from astrbot.core.star.filter.permission import PermissionType
 
@@ -26,12 +26,6 @@ from .tool import (
 )
 
 
-@register(
-    "astrbot_plugin_matrix_admin",
-    "stevessr",
-    "Matrix 管理插件，提供房间管理、设备验证与适配器运维命令",
-    "0.4.0",
-)
 class Matrix_Admin_Plugin(
     Star,
     UserCommandsMixin,
@@ -42,6 +36,11 @@ class Matrix_Admin_Plugin(
     BotCommandsMixin,
     RuntimeCommandsMixin,
 ):
+    """Matrix 管理插件，提供房间管理、设备验证与适配器运维命令。
+
+    使用 /admin 命令组查看所有可用命令。需要管理员权限。
+    """
+
     def __init__(self, context: Context, config: dict | None = None) -> None:
         super().__init__(context, config)
         self.context = context
